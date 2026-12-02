@@ -1,0 +1,36 @@
+package service;
+
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.SQLException;
+
+import model.Adminmodel;
+
+public class AdminService {
+	String insert = "insert into Hospital (StaffId,StaffName,StaffDesignation,StaffPassword)"
+			+"value (?,?,?,?)";
+	
+	DbConnection data = new DbConnection();
+	Connection conn= data.dbConnection();
+	
+	public String insertTable(Adminmodel admin) {
+		 String Result=null;
+		try {
+			PreparedStatement ps = conn.prepareStatement(insert);
+			ps.setInt(1,admin.getId());
+			ps.setString(2,admin.getName());
+			ps.setString(3,admin.getDesignation());
+			ps.setString(4,admin.getPassword());
+			int row = ps.executeUpdate();
+			if(row==1) {
+				System.out.println("Admin Registration is Successfull");
+				Result="Staff Registration is Successfull";
+			}
+		} catch (SQLException e) {
+			System.out.println(e.getMessage());
+			Result=e.getMessage();		}
+		return Result ;
+	}
+
+
+}
