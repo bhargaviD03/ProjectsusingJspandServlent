@@ -10,7 +10,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import model.Adminmodel;
 import service.AdminService;
 
-@WebServlet("/Adminregister")
+@WebServlet("/AdminRegister")
 public class AdminController extends HttpServlet{
 	AdminService adminServer = new AdminService();
 	@Override

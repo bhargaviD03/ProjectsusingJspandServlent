@@ -7,7 +7,12 @@
 <title>Staff Registration</title>
 </head>
 <body>
-<form method="post" action="Adminregister">
+<div class="row">
+<div class=col-6>
+<img src="../img/girl-img.jpg" alt="img"/>
+</div>
+<div class=col-6>
+<form method="post" action="AdminRegister">
 <h1>Staff Registration</h1>
 <input type="text" placeholder="Enter your  id" name="id" required>
 <br>
@@ -19,6 +24,7 @@
 <br> 
 <button type="submit">Register</button>
 </form>
-
+</div>
+</div>
 </body>
 </html>

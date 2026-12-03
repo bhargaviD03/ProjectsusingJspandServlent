@@ -1,7 +1,8 @@
 package service;
 
-import java.sql.Connection;
+import java.sql.Connection; 
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
 
 import model.Adminmodel;
@@ -28,9 +29,30 @@ public class AdminService {
 			}
 		} catch (SQLException e) {
 			System.out.println(e.getMessage());
-			Result=e.getMessage();		}
+			Result=e.getMessage();		
+			}
 		return Result ;
 	}
-
-
+	
+	
+	String select="select * from Hospital where StaffId=? and StaffPassword=? ";
+	
+	public String LoginLogic(Adminmodel admin) {
+		String output=null;
+		try {
+			PreparedStatement ps = conn.prepareStatement(insert);
+			ps.setInt(1,admin.getId());
+			ps.setString(2,admin.getName());
+			ResultSet rs = ps.executeQuery();
+			if(rs.next()) {
+				output="Login Successful";
+			}else {
+				output="Login Failed";
+			}
+		} catch (SQLException e) {
+			e.printStackTrace();
+			output=e.getMessage();
+		}
+		return output;
+	}
 }
