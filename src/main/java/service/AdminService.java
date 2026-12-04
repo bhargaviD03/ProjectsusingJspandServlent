@@ -40,9 +40,9 @@ public class AdminService {
 	public String LoginLogic(Adminmodel admin) {
 		String output=null;
 		try {
-			PreparedStatement ps = conn.prepareStatement(insert);
+			PreparedStatement ps = conn.prepareStatement(select);
 			ps.setInt(1,admin.getId());
-			ps.setString(2,admin.getName());
+			ps.setString(2,admin.getPassword());
 			ResultSet rs = ps.executeQuery();
 			if(rs.next()) {
 				output="Login Successful";
@@ -50,7 +50,7 @@ public class AdminService {
 				output="Login Failed";
 			}
 		} catch (SQLException e) {
-			e.printStackTrace();
+			System.out.println(e.getMessage());
 			output=e.getMessage();
 		}
 		return output;

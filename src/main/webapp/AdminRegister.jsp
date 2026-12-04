@@ -24,6 +24,7 @@
 <br> 
 <button type="submit">Register</button>
 </form>
+<p>Already have account?<a href="Login.jsp">Sign In</a></p>
 </div>
 </div>
 </body>

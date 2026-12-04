@@ -12,7 +12,7 @@
 <img src="../img/girl-img.jpg" alt="img"/>
 </div>
 <div class=col-6>
-<form method="post" action="AdminRegister">
+<form method="post" action="Login">
 <h1>Staff Login</h1>
 <input type="text" placeholder="Enter your  id" name="id" required>
 <br>
@@ -20,6 +20,7 @@
 <br> 
 <button type="submit">Login</button>
 </form>
+<p>Don't have account?<a href="AdminRegister.jsp">Sign Up</a></p>
 </div>
 </div>
 </body>
