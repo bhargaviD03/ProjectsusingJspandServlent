@@ -14,7 +14,7 @@ public class MainController extends HttpServlet {
 	@Override
 public void doGet(HttpServletRequest request,HttpServletResponse response) throws IOException{
 
-	response.sendRedirect("Login.jsp");
+	response.sendRedirect("Login");
 	
 }
 

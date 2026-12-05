@@ -21,9 +21,12 @@ public void doPost(HttpServletRequest request,HttpServletResponse response) thro
 	adminmodel.setId(Id);
 	adminmodel.setPassword(Password);
 	String output = server.LoginLogic(adminmodel);
+	if(output.equals("Login Successful")) {
+		response.sendRedirect("Appointment.jsp");
+	}else {
 	response.setContentType("text/html");
 	PrintWriter out = response.getWriter();
 	out.println("<h1 style='color:blue'>"+output+"</h1>");
-	
+	}
 }
 }

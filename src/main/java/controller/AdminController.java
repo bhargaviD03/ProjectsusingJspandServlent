@@ -21,9 +21,13 @@ public class AdminController extends HttpServlet{
 		String password = request.getParameter("password");
 		Adminmodel adminmodel= new Adminmodel(id, name, role, password);
 		String Result=adminServer.insertTable(adminmodel);
-		response.setContentType("text/html"); 
-		PrintWriter out=response.getWriter();
-		out.println("<h1 style='color:green'>"+Result+"</h1>");
+		if(Result.equals("Staff Registration is Successfull")) {
+			response.sendRedirect("Login.jsp");
+		}else {
+		response.setContentType("text/html");
+		PrintWriter out = response.getWriter();
+		out.println("<h1 style='color:Green'>"+Result+"</h1>");
+		}
 	}
 
 }
