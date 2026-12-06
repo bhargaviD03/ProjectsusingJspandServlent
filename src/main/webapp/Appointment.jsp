@@ -99,6 +99,9 @@
             <button type="submit" class="btn btn-appointment">
                 Confirm Appointment
             </button>
+            <button class="btn btn-appointment">
+            <a href="Update.jsp"> Edit</a>
+            </button>
         </form>
     </div>
 </div>

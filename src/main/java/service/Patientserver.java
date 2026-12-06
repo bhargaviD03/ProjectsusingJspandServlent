@@ -33,4 +33,34 @@ public class Patientserver {
 		}
 		return confirm;
 	}
+	
+	String update="update Appointment set patientname=?,age=?,phone=?,"
+			+ "healthproblem=?,timeslot=? where tokenId=?";
+	
+	public String updateDetails(AppointmentModel logic) {
+		String Update=null; 
+		try {
+			PreparedStatement ps = conn.prepareStatement(update);
+			ps.setString(1,logic.getPatientname());
+			ps.setByte(2,logic.getAge());
+			ps.setLong(3,logic.getPhone());
+			ps.setString(4,logic.getHealthproblem());
+			ps.setTimestamp(5, Timestamp.valueOf(logic.getTimeslot()));
+			ps.setInt(6,logic.getTokenid());
+			int row = ps.executeUpdate();
+			if(row==1) {
+				System.out.println("Appointment details of"+" "+ logic.getPatientname()+" "+"is Updated");
+				Update = "Appointment details updated successfully!";
+	        } else {
+	            Update = "No appointment found with Token ID: "
+	                    + logic.getTokenid();
+	        }
+		}
+		catch(SQLException e) {
+			System.out.println(e.getMessage());
+			Update=e.getMessage();
+		}
+		return Update;
+	}
+	
 }
