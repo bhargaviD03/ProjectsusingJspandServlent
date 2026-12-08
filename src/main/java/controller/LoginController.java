@@ -22,7 +22,7 @@ public void doPost(HttpServletRequest request,HttpServletResponse response) thro
 	adminmodel.setPassword(Password);
 	String output = server.LoginLogic(adminmodel);
 	if(output.equals("Login Successful")) {
-		response.sendRedirect("Appointment.jsp");
+		response.sendRedirect(request.getContextPath() + "/DisplayAppointment");
 	}else {
 	response.setContentType("text/html");
 	PrintWriter out = response.getWriter();

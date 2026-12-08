@@ -8,13 +8,12 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 
 
-@WebServlet("/")
+@WebServlet("/home")
 public class MainController extends HttpServlet {
 
 	@Override
 public void doGet(HttpServletRequest request,HttpServletResponse response) throws IOException{
-
-	response.sendRedirect("Login");
+	response.sendRedirect("Login.jsp");
 	
 }
 

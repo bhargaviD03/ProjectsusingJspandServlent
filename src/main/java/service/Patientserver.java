@@ -2,8 +2,11 @@ package service;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
+import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
 import java.sql.Timestamp;
+import java.util.ArrayList;
 
 import model.AppointmentModel;
 
@@ -63,4 +66,30 @@ public class Patientserver {
 		return Update;
 	}
 	
+	
+	String display ="select * from Appointment";
+	public ArrayList<AppointmentModel> DisplayAllDetails() {
+		ArrayList<AppointmentModel> dashboard = new ArrayList<>();
+		try {
+			Statement st = conn.createStatement();
+			ResultSet rs = st.executeQuery(display);
+			while(rs.next()) {
+				AppointmentModel datas=new AppointmentModel(); 
+				datas.setTokenid(rs.getInt("tokenid"));
+				datas.setPatientname(rs.getString("patientname"));
+				datas.setAge(rs.getByte("age"));
+				datas.setPhone(rs.getLong("phone"));
+				datas.setHealthproblem(rs.getString("healthproblem"));
+				Timestamp ts = rs.getTimestamp("timeslot");
+				if (ts != null) {
+	                datas.setTimeslot(ts.toLocalDateTime());
+	            }
+
+				dashboard.add(datas);
+			}
+		}catch(SQLException e) {
+			System.out.println(e.getMessage());
+		}
+		return dashboard;
+	}
 }

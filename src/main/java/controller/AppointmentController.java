@@ -25,9 +25,13 @@ public void doPost(HttpServletRequest request,HttpServletResponse response) thro
 	LocalDateTime Slot = LocalDateTime.parse(request.getParameter("slot"));
 	AppointmentModel appoint = new AppointmentModel(Id,Name,Age,phone,Problem,Slot);
 	String confirm=server.tokenLogic(appoint);
+	if(confirm.equals("Appointment of " + appoint.getPatientname() + " confirmed at " + appoint.getTimeslot()))  {
+		response.sendRedirect( "/displayAppointmentDetails");
+	}else {
 	response.setContentType("text/html");
 	PrintWriter out = response.getWriter();
 	out.println("<h1 style='color:Blue'>"+confirm+"</h1>");
+	}
 }
 
 }
