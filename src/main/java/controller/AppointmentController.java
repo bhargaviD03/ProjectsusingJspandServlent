@@ -24,9 +24,10 @@ public void doPost(HttpServletRequest request,HttpServletResponse response) thro
 	String Problem= request.getParameter("problem");
 	LocalDateTime Slot = LocalDateTime.parse(request.getParameter("slot"));
 	AppointmentModel appoint = new AppointmentModel(Id,Name,Age,phone,Problem,Slot);
-	String confirm=server.tokenLogic(appoint);
-	if(confirm.equals("Appointment of " + appoint.getPatientname() + " confirmed at " + appoint.getTimeslot()))  {
-		response.sendRedirect( "/displayAppointmentDetails");
+	String confirm = server.tokenLogic(appoint);
+	if (confirm.equals("Appointment of " + appoint.getPatientname()
+		    + " confirmed at " + appoint.getTimeslot())) {
+		    response.sendRedirect("DisplayAppointment");
 	}else {
 	response.setContentType("text/html");
 	PrintWriter out = response.getWriter();

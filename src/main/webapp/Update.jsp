@@ -8,6 +8,7 @@
 <title>Doctor Appointment</title>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
       rel="stylesheet">
+      
 <style>
     body {
         background: linear-gradient(135deg, #e0f7fa, #e8eaf6);
@@ -67,9 +68,11 @@
 <body>
 <div class="container">
     <div class="appointment-card mx-auto">
+    
         <h2 class="appointment-title">Update The Patient Details</h2>
         <p class="subtitle">Please fill in your details below</p>
         <form method="post" action="Update">
+        
         <div class="mb-3">
         <label class="form-label">Token ID</label>
 		<input type="number" class="form-control" name="id" min="1" placeholder="Enter token ID" required>
@@ -78,27 +81,32 @@
         <div class="mb-3">
         <label class="form-label">Patient Name</label>
         <input type="text" class="form-control" name="name" placeholder="Enter patient name" required>
-    		</div>
+    	</div>
 
   		<div class="mb-3">
          <label class="form-label">Age</label>
          <input type="number" class="form-control" name="age" min="1" max="100" placeholder="Enter age" required>
          </div>
+         
             <div class="mb-3">
                 <label class="form-label">Phone Number</label>
                 <input type="tel" class="form-control" name="phone" pattern="[0-9]{10}" maxlength="10" placeholder="Enter 10-digit phone number" required>
             </div>
+            
             <div class="mb-3">
                 <label class="form-label">Health Problem</label>
                 <textarea class="form-control" name="problem" rows="3" placeholder="Describe your health problem" required></textarea>
             </div>
+            
             <div class="mb-4">
                 <label class="form-label">Appointment Date and Time</label>
                 <input type="datetime-local" class="form-control" name="slot" required>
             </div>
+            
             <button type="submit" class="btn btn-appointment">
                 Update Appointment Details
             </button>
+            
         </form>
     </div>
 </div>

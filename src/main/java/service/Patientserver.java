@@ -37,6 +37,7 @@ public class Patientserver {
 		return confirm;
 	}
 	
+
 	String update="update Appointment set patientname=?,age=?,phone=?,"
 			+ "healthproblem=?,timeslot=? where tokenId=?";
 	
@@ -91,5 +92,32 @@ public class Patientserver {
 			System.out.println(e.getMessage());
 		}
 		return dashboard;
+	}
+	
+	String Delete = "delete from Appointment where tokenid=?";
+	
+	public String deletetable(AppointmentModel logic) {
+		String res =null;
+		try {
+			PreparedStatement ps = conn.prepareStatement(Delete);
+			ps.setInt(1, logic.getTokenid());
+			ps.setString(2, logic.getPatientname());
+			ps.setByte(3, logic.getAge());
+			ps.setLong(4, logic.getPhone());
+			ps.setString(5, logic.getHealthproblem());
+			ps.setTimestamp(6,Timestamp.valueOf(logic.getTimeslot()));
+			int row =ps.executeUpdate();
+			if(row==1) {
+				System.out.println("Deleted the data successfully");
+				res="Appointment details of"+" "+ logic.getPatientname()+" "+"isDeleted";
+			}else {
+				System.out.println("Data is not found");
+				res="Data is not found";
+			}
+		}catch(SQLException e) {
+			System.out.println(e.getMessage());
+			res=e.getMessage();
+		}
+		return res;
 	}
 }

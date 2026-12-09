@@ -11,7 +11,6 @@ import jakarta.servlet.http.HttpServletResponse;
 import model.AppointmentModel;
 import service.Patientserver;
 
-
 @WebServlet("/Update")
 public class UpdateController extends HttpServlet {
 	Patientserver server = new Patientserver();
@@ -34,11 +33,12 @@ public class UpdateController extends HttpServlet {
 		String Update = server.updateDetails(appoint);
 		
 		if(Update.equals("Appointment details updated successfully!")) {
-			response.sendRedirect("dashboard.jsp");
-		}
+			response.sendRedirect("DisplayAppointment");
+		}else {
 		response.setContentType("text/html");
 		PrintWriter out = response.getWriter();
 		out.println("<h1 style='color:blue'>"+Update+"</h1>");
-		
+		}
 	}
 }
+
