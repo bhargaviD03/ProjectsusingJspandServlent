@@ -9,7 +9,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Staff Registration</title>
 
-<!-- Bootstrap CSS -->
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
 <style>
@@ -146,12 +145,10 @@
 
     <div class="row">
 
-        <!-- Image Section -->
         <div class="col-md-6 image-section">
-            <img src="../img/girl-img.jpg" alt="Staff Registration">
+            <img src="img/register.jpg" alt="Staff Registration">
         </div>
 
-        <!-- Registration Form -->
         <div class="col-md-6 form-section">
 
             <h1>Create Account</h1>

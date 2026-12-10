@@ -41,7 +41,21 @@
         color: #64748b;
         margin-bottom: 25px;
     }
-
+    input{
+    	margin:10px;
+    	color: black;
+        padding: 12px 25px;
+        border-radius: 8px;
+        font-weight: 600;
+    }
+       a{
+       margin:20px;
+        background: #000;
+        color: white;
+        padding: 12px 25px;
+        border-radius: 8px;
+        font-weight: 600;
+    }
     .delete-btn {
         background: #dc2626;
         color: white;
@@ -51,31 +65,23 @@
         font-weight: 600;
     }
 
-    .cancel-btn {
-        background: #e2e8f0;
-        color: #334155;
-        padding: 12px 25px;
-        border-radius: 8px;
-        text-decoration: none;
-        margin-left: 8px;
-    }
 </style>
 </head>
 
 <body>
+<a href="DisplayAppointment">Back</a>
 
 <div class="delete-container">
-
     <h2>Delete Appointment</h2>
 
     <p>Are you sure you want to delete this appointment?</p>
 
     <form action="Delete" method="post">
 
-        <input type="hidden" name="id"/>
+        <input type="number" placeholder="Enter token number" name="id"/>
 
         <button type="submit" class="delete-btn">
-            Delete
+            Delete Appointment
         </button>
 
 

@@ -9,7 +9,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Staff Login</title>
 
-<!-- Bootstrap CSS -->
+
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
 <style>
@@ -148,12 +148,11 @@
 <div class="container login-container">
     <div class="row h-100">
 
-        <!-- Image Section -->
         <div class="col-md-6 image-section">
-            <img src="img/girl-img.jpg" alt="Staff Login">
+            <img src="img/login.jpg" alt="Staff Login">
         </div>
 
-        <!-- Login Form Section -->
+
         <div class="col-md-6 form-section">
 
             <h1>Welcome Back!</h1>

@@ -101,15 +101,10 @@ public class Patientserver {
 		try {
 			PreparedStatement ps = conn.prepareStatement(Delete);
 			ps.setInt(1, logic.getTokenid());
-			ps.setString(2, logic.getPatientname());
-			ps.setByte(3, logic.getAge());
-			ps.setLong(4, logic.getPhone());
-			ps.setString(5, logic.getHealthproblem());
-			ps.setTimestamp(6,Timestamp.valueOf(logic.getTimeslot()));
 			int row =ps.executeUpdate();
 			if(row==1) {
 				System.out.println("Deleted the data successfully");
-				res="Appointment details of"+" "+ logic.getPatientname()+" "+"isDeleted";
+				res="Appointment details is Deleted";
 			}else {
 				System.out.println("Data is not found");
 				res="Data is not found";
